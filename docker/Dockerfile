@@ -1,5 +1,6 @@
-# CUDA/PyTorch base image that matches EPFL GPUs
-FROM --platform=linux/amd64 nvcr.io/nvidia/pytorch:24.02-py3
+# CUDA/PyTorch base image that matches EPFL GPUs.
+ARG BASE_IMAGE=nvcr.io/nvidia/pytorch:25.11-py3
+FROM --platform=linux/amd64 ${BASE_IMAGE}
 LABEL maintainer="Alexander Haegele <alexander.hagele@epfl.ch>"
 
 # Allow non-interactive apt installs (no tz prompts)
@@ -43,6 +44,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Generate UTF-8 locale for Python + shells
 RUN locale-gen en_US.UTF-8
+
+# Ubuntu 24.04-based NGC images (25.x+) ship an 'ubuntu' user and group at 1000,
+# which collides with the placeholder account below
+RUN if id -u ubuntu >/dev/null 2>&1; then userdel -r ubuntu; fi
 
 # Placeholder LDAP-like account; entrypoint will later mutate UID/GID
 RUN groupadd -g ${LDAP_GID} ${LDAP_GROUPNAME} && \
