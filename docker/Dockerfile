@@ -1,8 +1,4 @@
 # CUDA/PyTorch base image that matches EPFL GPUs.
-# 25.11 = CUDA 13.0 (native on the RCP nodes' R580 driver), PyTorch 2.10, kernels for
-# sm_75, sm_80, sm_86, sm_90, sm_100, sm_120: A100, H100, H200 and B300 (sm_103 runs the
-# sm_100 kernels). NGC images from 25.01 on have no V100 (sm_70) kernels, so V100 jobs
-# keep using the previous image, mlo-base:uv1 (built from 24.02).
 ARG BASE_IMAGE=nvcr.io/nvidia/pytorch:25.11-py3
 FROM --platform=linux/amd64 ${BASE_IMAGE}
 LABEL maintainer="Alexander Haegele <alexander.hagele@epfl.ch>"
